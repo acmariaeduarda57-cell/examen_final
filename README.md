@@ -10,9 +10,9 @@ Plataforma integral de tres componentes conectada a un único servidor central *
 | :--- | :--- |
 | **Sistema Operativo objetivo** | Windows 10 / Windows 11 (PowerShell o CMD) |
 | **Backend (Servidor central)** | **PocketBase v0.40.6** (`pocketbase_0.40.6_windows_amd64.zip`) |
-| **Panel Web (Personal del centro)** | **React 19 + Vite 6** (JavaScript ES6+) + SDK oficial `pocketbase` (`^0.28.1`) |
+| **Panel Web (Personal del centro)** | **React 19.3.1 + Vite 6.4.6** (JavaScript ES6+) + SDK oficial `pocketbase` (`0.26.9`) |
 | **Node.js / npm** | Compatible con **Node.js v26.13.1 LTS** (y Node 20+) en Windows |
-| **App Móvil (Productores - Android)** | **Flutter 3.24+ / 3.50.x (canal stable)** — Dart SDK `>=3.3.0 <4.0.0` + SDK oficial `pocketbase` (`^0.25.2`) |
+| **App Móvil (Productores - Android)** | **Flutter 3.24+ / 3.50.x (canal stable)** — Dart SDK `>=3.3.0 <4.0.0` + SDK oficial `pocketbase` (`>=0.23.0 <1.0.0`, probado contra `0.25.2`) |
 | **Application ID (Android)** | `com.agroacopio.mobile` |
 
 ---
@@ -29,7 +29,8 @@ examen_final\
 │   │   ├── 1732838400_create_agroacopio_schema.js
 │   │   └── 1732838401_seed_datos_prueba.js
 │   ├── pb_hooks\                          # Garantías del servidor, máquina de estados, FIFO y pagos
-│   │   └── main.pb.js
+│   │   ├── main.pb.js
+│   │   └── reglas_centro.js
 │   └── pb_data\                           # Base de datos SQLite con los datos de prueba ya cargados
 │       ├── data.db
 │       ├── auxiliary.db
@@ -256,3 +257,22 @@ Por requisito expreso de diseño del sistema, **no existe autenticación, cuenta
 - En consecuencia, cualquier persona con acceso de red a la dirección del servidor que conozca o adivine el código de otro productor (`PROD-XXXX`) puede consultar sus lotes, pagos y saldo, y una petición HTTP construida manualmente contra la API podría registrar pesajes, avanzar etapas de un lote, registrar despachos o emitir pagos haciéndose pasar por personal del centro (aunque siempre sujeta a todas las validaciones del servidor: orden de etapas, FIFO, existencias, topes de saldo e inmutabilidad).
 - El código de productor actúa únicamente como identificador operativo y barrera mínima de comodidad, **no como medida de seguridad fuerte**.
 - **Cómo cerrarla en producción**: incorporar colecciones de autenticación (`auth`) con tokens firmados (JWT) en PocketBase y **control de acceso basado en roles (RBAC)** en las reglas de API y hooks (`@request.auth.rol = 'operador'`, `'calidad'`, `'almacen'`, `'caja'` para operaciones del centro, y `@request.auth.id = productor` para restringir a cada productor exclusivamente a la lectura de sus propios registros y al anuncio/cancelación de sus propios lotes).
+
+---
+
+## 6. Guía Rápida de Equivalencias para Programadores Java
+
+Si vienes de programar en **Java**, esta tabla te permite leer todo el código del repositorio de inmediato:
+
+| Concepto en Java | Equivalente en JavaScript / React (`web\`) | Equivalente en Dart / Flutter (`mobile\`) |
+| :--- | :--- | :--- |
+| `final Tipo x = ...;` | `const x = ...;` | `final x = ...;` |
+| `Tipo x = ...;` (mutable) | `let x = ...;` | `var x = ...;` o `String x = ...;` |
+| `Optional<String>` / `@Nullable` | Valor que puede ser `null` o `undefined` | `String?` (nullable verificado por compilador) |
+| Expresión lambda `(a) -> a * 2` | `(a) => a * 2` | `(a) => a * 2` |
+| `CompletableFuture<T>` | `Promise` con `async / await` | `Future<T>` con `async / await` |
+| `public static void main(...)` | `web\src\main.jsx` (`createRoot(...).render(<App />)`) | `mobile\lib\main.dart` (`void main() => runApp(...)`) |
+| `JPanel` + `repaint()` automático | Componente funcional React + `useState(...)` | `StatefulWidget` + `setState(() { ... })` |
+| `java.util.prefs.Preferences` | `window.localStorage` | Paquete `shared_preferences` |
+| `@Transactional` + `@PrePersist` (Spring) | `e.app.runInTransaction((txApp) => { ... })` en `pb_hooks\main.pb.js` | *(Ejecutado en el servidor PocketBase)* |
+
