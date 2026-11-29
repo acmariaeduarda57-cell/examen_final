@@ -1,0 +1,27 @@
+# ============================================================
+# mobile/.gitignore — App Android (Flutter)
+# ============================================================
+
+build/
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Android / Gradle local
+android/.gradle/
+android/captures/
+android/local.properties
+android/app/debug/
+android/app/profile/
+android/app/release/
+*.jks
+*.keystore
+
+# IDE y Windows
+.idea/
+*.iml
+Thumbs.db
+Desktop.ini

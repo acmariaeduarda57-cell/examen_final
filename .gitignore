@@ -1,0 +1,34 @@
+# ============================================================
+# .gitignore raíz — Proyecto AgroAcopio
+# ============================================================
+
+# Entornos de desarrollo / IDEs
+.idea/
+.vscode/
+*.iml
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Archivos temporales de Windows / SO
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Comprimidos (no permitidos en la entrega)
+*.zip
+*.rar
+*.7z
+
+# Dependencias y artefactos compilados globales por seguridad
+node_modules/
+dist/
+build/
+.dart_tool/
+
+# IMPORTANTE: backend/pb_data/ SÍ se versiona en el repositorio
+# con los datos de prueba ya cargados, según especificación.
+!backend/pb_data/
+!backend/pb_data/**
