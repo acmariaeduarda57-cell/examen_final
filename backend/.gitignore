@@ -1,0 +1,25 @@
+# ============================================================
+# backend/.gitignore — Servidor PocketBase (Windows)
+# ============================================================
+
+# El ejecutable descargado por el estudiante no se sube al repo
+pocketbase.exe
+pocketbase
+*.zip
+
+# Archivos efímeros en tiempo de ejecución de PocketBase / SQLite WAL
+pb_data/.notify/
+pb_data/types.d.ts
+pb_data/*.db-shm
+pb_data/*.db-wal
+pb_data/backups/
+
+# IDE
+.idea/
+
+# IMPORTANTE: pb_data/ (data.db, auxiliary.db y storage/) SÍ se incluye en Git
+!pb_data/
+!pb_data/data.db
+!pb_data/auxiliary.db
+!pb_data/storage/
+!pb_data/storage/**
